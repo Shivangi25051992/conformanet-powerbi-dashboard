@@ -1,0 +1,81 @@
+name: Deploy to Microsoft Fabric
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "dev"
+        type: choice
+        options: [dev, staging, prod]
+
+# Required GitHub Secrets:
+#   FABRIC_CLIENT_ID       - Azure AD App Registration client ID
+#   FABRIC_CLIENT_SECRET   - Azure AD App Registration client secret
+#   FABRIC_TENANT_ID       - Azure AD tenant ID
+#   FABRIC_WORKSPACE_ID    - Target Fabric workspace ID
+#   FABRIC_LAKEHOUSE_ID    - lh_conformanet lakehouse artifact ID
+
+jobs:
+  deploy:
+    name: Deploy PBIP to Fabric Workspace
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'dev' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests msal
+
+      - name: Patch workspace & lakehouse IDs into model.bim
+        env:
+          WORKSPACE_ID: ${{ secrets.FABRIC_WORKSPACE_ID }}
+          LAKEHOUSE_ID: ${{ secrets.FABRIC_LAKEHOUSE_ID }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          bim_path = "ConformaNet.Dataset/model.bim"
+          with open(bim_path) as f:
+              content = f.read()
+          content = content.replace("YOUR_WORKSPACE_ID", os.environ["WORKSPACE_ID"])
+          content = content.replace("YOUR_LAKEHOUSE_ID", os.environ["LAKEHOUSE_ID"])
+          with open(bim_path, "w") as f:
+              f.write(content)
+          print("model.bim patched with workspace and lakehouse IDs.")
+          EOF
+
+      - name: Authenticate with Microsoft Fabric
+        id: auth
+        env:
+          CLIENT_ID: ${{ secrets.FABRIC_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.FABRIC_CLIENT_SECRET }}
+          TENANT_ID: ${{ secrets.FABRIC_TENANT_ID }}
+        run: |
+          python3 scripts/deploy_fabric.py auth
+
+      - name: Trigger Fabric Git Sync
+        env:
+          CLIENT_ID: ${{ secrets.FABRIC_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.FABRIC_CLIENT_SECRET }}
+          TENANT_ID: ${{ secrets.FABRIC_TENANT_ID }}
+          WORKSPACE_ID: ${{ secrets.FABRIC_WORKSPACE_ID }}
+        run: |
+          python3 scripts/deploy_fabric.py sync
+
+      - name: Verify deployment
+        env:
+          CLIENT_ID: ${{ secrets.FABRIC_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.FABRIC_CLIENT_SECRET }}
+          TENANT_ID: ${{ secrets.FABRIC_TENANT_ID }}
+          WORKSPACE_ID: ${{ secrets.FABRIC_WORKSPACE_ID }}
+        run: |
+          python3 scripts/deploy_fabric.py verify

@@ -1,0 +1,262 @@
+{
+  "compatibilityLevel": 1604,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "sf_dashboard_config",
+        "description": "Salesforce dashboard metadata extracted to Fabric. Contains visualization type and configuration per widget.",
+        "columns": [
+          { "name": "dashboard_id",       "dataType": "string",  "sourceColumn": "dashboard_id" },
+          { "name": "dashboard_name",     "dataType": "string",  "sourceColumn": "dashboard_name" },
+          { "name": "widget_id",          "dataType": "string",  "sourceColumn": "widget_id" },
+          { "name": "widget_title",       "dataType": "string",  "sourceColumn": "widget_title" },
+          { "name": "visualization_type", "dataType": "string",  "sourceColumn": "visualization_type" },
+          { "name": "source_report_name", "dataType": "string",  "sourceColumn": "source_report_name" },
+          { "name": "row_limit",          "dataType": "int64",   "sourceColumn": "row_limit" },
+          { "name": "sort_column",        "dataType": "string",  "sourceColumn": "sort_column" },
+          { "name": "sort_order",         "dataType": "string",  "sourceColumn": "sort_order" },
+          { "name": "filter_condition",   "dataType": "string",  "sourceColumn": "filter_condition" },
+          { "name": "x_axis_field",       "dataType": "string",  "sourceColumn": "x_axis_field" },
+          { "name": "y_axis_field",       "dataType": "string",  "sourceColumn": "y_axis_field" },
+          { "name": "group_by_field",     "dataType": "string",  "sourceColumn": "group_by_field" },
+          { "name": "metric_type",        "dataType": "string",  "sourceColumn": "metric_type" },
+          { "name": "cbm_table_name",     "dataType": "string",  "sourceColumn": "cbm_table_name" },
+          { "name": "cbm_field_name",     "dataType": "string",  "sourceColumn": "cbm_field_name" },
+          { "name": "is_active",          "dataType": "boolean", "sourceColumn": "is_active" },
+          { "name": "last_synced_utc",    "dataType": "dateTime","sourceColumn": "last_synced_utc" }
+        ],
+        "partitions": [
+          {
+            "name": "sf_dashboard_config-partition",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "schemaName": "dbo",
+              "entityName": "sf_dashboard_config",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Active Widgets",
+            "expression": "CALCULATE(COUNTROWS('sf_dashboard_config'), 'sf_dashboard_config'[is_active] = TRUE())",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Distinct Dashboards",
+            "expression": "DISTINCTCOUNT('sf_dashboard_config'[dashboard_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Visualization Types Count",
+            "expression": "DISTINCTCOUNT('sf_dashboard_config'[visualization_type])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "sf_field_mapping",
+        "description": "Mapping table: Salesforce field names to CBM table/field names in Fabric lakehouse.",
+        "columns": [
+          { "name": "mapping_id",          "dataType": "string", "sourceColumn": "mapping_id" },
+          { "name": "sf_object_name",      "dataType": "string", "sourceColumn": "sf_object_name" },
+          { "name": "sf_field_name",       "dataType": "string", "sourceColumn": "sf_field_name" },
+          { "name": "sf_field_label",      "dataType": "string", "sourceColumn": "sf_field_label" },
+          { "name": "sf_field_type",       "dataType": "string", "sourceColumn": "sf_field_type" },
+          { "name": "cbm_table_name",      "dataType": "string", "sourceColumn": "cbm_table_name" },
+          { "name": "cbm_field_name",      "dataType": "string", "sourceColumn": "cbm_field_name" },
+          { "name": "cbm_field_type",      "dataType": "string", "sourceColumn": "cbm_field_type" },
+          { "name": "transformation_rule", "dataType": "string", "sourceColumn": "transformation_rule" },
+          { "name": "is_active",           "dataType": "boolean","sourceColumn": "is_active" },
+          { "name": "created_date",        "dataType": "dateTime","sourceColumn": "created_date" },
+          { "name": "modified_date",       "dataType": "dateTime","sourceColumn": "modified_date" }
+        ],
+        "partitions": [
+          {
+            "name": "sf_field_mapping-partition",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "schemaName": "dbo",
+              "entityName": "sf_field_mapping",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Mapped Fields",
+            "expression": "CALCULATE(COUNTROWS('sf_field_mapping'), 'sf_field_mapping'[is_active] = TRUE())",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Distinct SF Objects",
+            "expression": "DISTINCTCOUNT('sf_field_mapping'[sf_object_name])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "cbm_transactions",
+        "description": "Core transaction data from CBM tables in lh_conformanet lakehouse.",
+        "columns": [
+          { "name": "transaction_id",   "dataType": "string",   "sourceColumn": "transaction_id" },
+          { "name": "transaction_date", "dataType": "dateTime", "sourceColumn": "transaction_date" },
+          { "name": "object_type",      "dataType": "string",   "sourceColumn": "object_type" },
+          { "name": "record_id",        "dataType": "string",   "sourceColumn": "record_id" },
+          { "name": "record_name",      "dataType": "string",   "sourceColumn": "record_name" },
+          { "name": "amount",           "dataType": "decimal",  "sourceColumn": "amount" },
+          { "name": "status",           "dataType": "string",   "sourceColumn": "status" },
+          { "name": "owner_name",       "dataType": "string",   "sourceColumn": "owner_name" },
+          { "name": "region",           "dataType": "string",   "sourceColumn": "region" },
+          { "name": "stage",            "dataType": "string",   "sourceColumn": "stage" },
+          { "name": "close_date",       "dataType": "dateTime", "sourceColumn": "close_date" },
+          { "name": "created_date",     "dataType": "dateTime", "sourceColumn": "created_date" },
+          { "name": "fiscal_year",      "dataType": "int64",    "sourceColumn": "fiscal_year" },
+          { "name": "fiscal_quarter",   "dataType": "string",   "sourceColumn": "fiscal_quarter" }
+        ],
+        "partitions": [
+          {
+            "name": "cbm_transactions-partition",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "schemaName": "dbo",
+              "entityName": "cbm_transactions",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Amount",
+            "expression": "SUM('cbm_transactions'[amount])",
+            "formatString": "\\$#,0.00"
+          },
+          {
+            "name": "Total Records",
+            "expression": "COUNTROWS('cbm_transactions')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Amount",
+            "expression": "AVERAGE('cbm_transactions'[amount])",
+            "formatString": "\\$#,0.00"
+          },
+          {
+            "name": "Won Amount",
+            "expression": "CALCULATE([Total Amount], 'cbm_transactions'[stage] = \"Closed Won\")",
+            "formatString": "\\$#,0.00"
+          },
+          {
+            "name": "Win Rate %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS('cbm_transactions'), 'cbm_transactions'[stage] = \"Closed Won\"), COUNTROWS('cbm_transactions'), 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "MoM Growth %",
+            "expression": "VAR CurrentMonth = [Total Amount]\nVAR PrevMonth = CALCULATE([Total Amount], DATEADD('cbm_transactions'[transaction_date], -1, MONTH))\nRETURN DIVIDE(CurrentMonth - PrevMonth, PrevMonth, 0)",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "DateTable",
+        "description": "Auto-generated date dimension.",
+        "isHidden": false,
+        "columns": [
+          { "name": "Date",          "dataType": "dateTime", "sourceColumn": "Date" },
+          { "name": "Year",          "dataType": "int64",    "sourceColumn": "Year" },
+          { "name": "Quarter",       "dataType": "string",   "sourceColumn": "Quarter" },
+          { "name": "Month",         "dataType": "int64",    "sourceColumn": "Month" },
+          { "name": "MonthName",     "dataType": "string",   "sourceColumn": "MonthName" },
+          { "name": "Week",          "dataType": "int64",    "sourceColumn": "Week" },
+          { "name": "Day",           "dataType": "int64",    "sourceColumn": "Day" },
+          { "name": "IsCurrentMonth","dataType": "boolean",  "sourceColumn": "IsCurrentMonth" }
+        ],
+        "partitions": [
+          {
+            "name": "DateTable-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    StartDate = #date(2020, 1, 1),",
+                "    EndDate   = Date.From(DateTime.LocalNow()),",
+                "    DayCount  = Duration.Days(EndDate - StartDate) + 1,",
+                "    Source    = List.Dates(StartDate, DayCount, #duration(1,0,0,0)),",
+                "    TableFromList = Table.FromList(Source, Splitter.SplitByNothing()),",
+                "    ChangedType = Table.TransformColumnTypes(TableFromList, {{\"Column1\", type date}}),",
+                "    RenamedColumns = Table.RenameColumns(ChangedType, {{\"Column1\", \"Date\"}}),",
+                "    AddYear    = Table.AddColumn(RenamedColumns, \"Year\",      each Date.Year([Date]),    Int64.Type),",
+                "    AddQuarter = Table.AddColumn(AddYear,    \"Quarter\",   each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    AddMonth   = Table.AddColumn(AddQuarter, \"Month\",     each Date.Month([Date]),   Int64.Type),",
+                "    AddMonthName = Table.AddColumn(AddMonth, \"MonthName\", each Date.MonthName([Date]), type text),",
+                "    AddWeek    = Table.AddColumn(AddMonthName, \"Week\",    each Date.WeekOfYear([Date]), Int64.Type),",
+                "    AddDay     = Table.AddColumn(AddWeek,    \"Day\",      each Date.Day([Date]),      Int64.Type),",
+                "    AddIsCurrentMonth = Table.AddColumn(AddDay, \"IsCurrentMonth\", each Date.Year([Date]) = Date.Year(DateTime.Date(DateTime.LocalNow())) and Date.Month([Date]) = Date.Month(DateTime.Date(DateTime.LocalNow())), type logical)",
+                "in",
+                "    AddIsCurrentMonth"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          { "name": "__PBI_TemplateDateTable", "value": "true" }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "cbm_transactions_to_date",
+        "fromTable": "cbm_transactions",
+        "fromColumn": "transaction_date",
+        "toTable": "DateTable",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "sf_dashboard_config_to_mapping",
+        "fromTable": "sf_dashboard_config",
+        "fromColumn": "cbm_table_name",
+        "toTable": "sf_field_mapping",
+        "toColumn": "cbm_table_name",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    // ⚠️  Replace WORKSPACE_ID and LAKEHOUSE_ID with your actual Fabric values.",
+          "    // Find them in Fabric portal: workspace settings -> Git integration -> item IDs",
+          "    // or from the lakehouse URL: .../groups/{WORKSPACE_ID}/lakehouses/{LAKEHOUSE_ID}",
+          "    Source = Lakehouse.Contents(null){",
+          "        [workspaceId = \"YOUR_WORKSPACE_ID\",",
+          "         artifactId  = \"YOUR_LAKEHOUSE_ID\"]",
+          "    }[Tables]{0}[Data]",
+          "in",
+          "    Source"
+        ],
+        "annotations": [
+          { "name": "PBI_ResultType", "value": "Table" }
+        ]
+      }
+    ],
+    "annotations": [
+      { "name": "PBIDesktopVersion", "value": "2.136.1202.0" },
+      { "name": "PBI_QueryOrder", "value": "[\"sf_dashboard_config\",\"sf_field_mapping\",\"cbm_transactions\",\"DateTable\"]" }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "conformanet-dashboard-report",
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "Overview",
+      "displayName": "Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "config": "{\"relationships\":[],\"dataPointSemantics\":[]}",
+      "visualContainers": [
+        {
+          "x": 0, "y": 0, "z": 0, "width": 1280, "height": 60,
+          "config": "{\"name\":\"header\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"height\":60,\"width\":1280}}],\"vcObjects\":{\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#1464a0'\"}}}}}}}}}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[],\"Select\":[]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[]}]},\"DataReduction\":{\"DataVolume\":3}}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"textbox\",\"objects\":{\"general\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"ConformaNet Dashboard\",\"textStyle\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":\"24pt\",\"bold\":true,\"color\":\"#FFFFFF\"}}],\"horizontalTextAlignment\":\"center\"}]}}}"
+        },
+        {
+          "x": 16, "y": 80, "z": 1, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_total_amount\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":80,\"z\":1,\"height\":110,\"width\":290}}],\"vcObjects\":{\"background\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#F3F9FF'\"}}}}}}}}}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"},\"Name\":\"cbm_transactions.Total Amount\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"cbm_transactions.Total Amount\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#1464a0\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"},\"categoryLabels\":{\"show\":true,\"color\":{\"solid\":{\"color\":\"#666666\"}}}}}"
+        },
+        {
+          "x": 326, "y": 80, "z": 2, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_total_records\",\"layouts\":[{\"id\":0,\"position\":{\"x\":326,\"y\":80,\"z\":2,\"height\":110,\"width\":290}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Records\"},\"Name\":\"cbm_transactions.Total Records\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"cbm_transactions.Total Records\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#1464a0\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 636, "y": 80, "z": 3, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_win_rate\",\"layouts\":[{\"id\":0,\"position\":{\"x\":636,\"y\":80,\"z\":3,\"height\":110,\"width\":290}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Win Rate %\"},\"Name\":\"cbm_transactions.Win Rate %\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"cbm_transactions.Win Rate %\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#107c41\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 946, "y": 80, "z": 4, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_won_amount\",\"layouts\":[{\"id\":0,\"position\":{\"x\":946,\"y\":80,\"z\":4,\"height\":110,\"width\":290}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Won Amount\"},\"Name\":\"cbm_transactions.Won Amount\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"cbm_transactions.Won Amount\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#107c41\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 16, "y": 210, "z": 5, "width": 600, "height": 240,
+          "config": "{\"name\":\"bar_by_stage\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":210,\"z\":5,\"height\":240,\"width\":600}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"stage\"},\"Name\":\"cbm_transactions.stage\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"},\"Name\":\"cbm_transactions.Total Amount\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"}}}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":20}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"cbm_transactions.stage\",\"active\":true}],\"Y\":[{\"queryRef\":\"cbm_transactions.Total Amount\",\"active\":true}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Pipeline by Stage\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"},\"dataColors\":{\"defaultColor\":{\"solid\":{\"color\":\"#1464a0\"}}}}}"
+        },
+        {
+          "x": 636, "y": 210, "z": 6, "width": 600, "height": 240,
+          "config": "{\"name\":\"line_trend\",\"layouts\":[{\"id\":0,\"position\":{\"x\":636,\"y\":210,\"z\":6,\"height\":240,\"width\":600}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0},{\"Name\":\"d\",\"Entity\":\"DateTable\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"MonthName\"},\"Name\":\"DateTable.MonthName\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"},\"Name\":\"cbm_transactions.Total Amount\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Month\"}}}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":12}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DateTable.MonthName\",\"active\":true}],\"Y\":[{\"queryRef\":\"cbm_transactions.Total Amount\",\"active\":true}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Monthly Revenue Trend\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        },
+        {
+          "x": 16, "y": 470, "z": 7, "width": 580, "height": 230,
+          "config": "{\"name\":\"donut_region\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":470,\"z\":7,\"height\":230,\"width\":580}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"region\"},\"Name\":\"cbm_transactions.region\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"},\"Name\":\"cbm_transactions.Total Amount\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":10}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"cbm_transactions.region\",\"active\":true}],\"Y\":[{\"queryRef\":\"cbm_transactions.Total Amount\",\"active\":true}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Amount by Region\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        },
+        {
+          "x": 616, "y": 470, "z": 8, "width": 620, "height": 230,
+          "config": "{\"name\":\"table_top_records\",\"layouts\":[{\"id\":0,\"position\":{\"x\":616,\"y\":470,\"z\":8,\"height\":230,\"width\":620}}]}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"t\",\"Entity\":\"cbm_transactions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"record_name\"},\"Name\":\"cbm_transactions.record_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"owner_name\"},\"Name\":\"cbm_transactions.owner_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"stage\"},\"Name\":\"cbm_transactions.stage\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"},\"Name\":\"cbm_transactions.Total Amount\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"close_date\"},\"Name\":\"cbm_transactions.close_date\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t\"}},\"Property\":\"Total Amount\"}}}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1,2,3,4]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":20}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"cbm_transactions.record_name\"},{\"queryRef\":\"cbm_transactions.owner_name\"},{\"queryRef\":\"cbm_transactions.stage\"},{\"queryRef\":\"cbm_transactions.Total Amount\"},{\"queryRef\":\"cbm_transactions.close_date\"}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Top Records by Amount\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        }
+      ]
+    },
+    {
+      "name": "SFMetadata",
+      "displayName": "SF Dashboard Metadata",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{\"relationships\":[],\"dataPointSemantics\":[]}",
+      "visualContainers": [
+        {
+          "x": 0, "y": 0, "z": 0, "width": 1280, "height": 60,
+          "config": "{\"name\":\"header2\"}",
+          "filters": "[]",
+          "query": "{}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"textbox\",\"objects\":{\"general\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Salesforce Dashboard Metadata Explorer\",\"textStyle\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":\"20pt\",\"bold\":true,\"color\":\"#1464a0\"}}],\"horizontalTextAlignment\":\"center\"}]}}}"
+        },
+        {
+          "x": 16, "y": 80, "z": 1, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_dashboards\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"sf_dashboard_config\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Distinct Dashboards\"},\"Name\":\"sf_dashboard_config.Distinct Dashboards\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"sf_dashboard_config.Distinct Dashboards\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#1464a0\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 326, "y": 80, "z": 2, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_active_widgets\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"sf_dashboard_config\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total Active Widgets\"},\"Name\":\"sf_dashboard_config.Total Active Widgets\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"sf_dashboard_config.Total Active Widgets\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#1464a0\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 636, "y": 80, "z": 3, "width": 290, "height": 110,
+          "config": "{\"name\":\"kpi_mapped_fields\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"sf_field_mapping\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Mapped Fields\"},\"Name\":\"sf_field_mapping.Total Mapped Fields\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0]}]},\"DataReduction\":{\"DataVolume\":3},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"sf_field_mapping.Total Mapped Fields\",\"active\":true}]},\"objects\":{\"labels\":{\"color\":{\"solid\":{\"color\":\"#107c41\"}},\"fontSize\":28,\"fontFamily\":\"Segoe UI\"}}}"
+        },
+        {
+          "x": 16, "y": 210, "z": 4, "width": 580, "height": 260,
+          "config": "{\"name\":\"bar_viz_types\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"sf_dashboard_config\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"visualization_type\"},\"Name\":\"sf_dashboard_config.visualization_type\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total Active Widgets\"},\"Name\":\"sf_dashboard_config.Total Active Widgets\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total Active Widgets\"}}}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":15}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"columnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sf_dashboard_config.visualization_type\",\"active\":true}],\"Y\":[{\"queryRef\":\"sf_dashboard_config.Total Active Widgets\",\"active\":true}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Widgets by Visualization Type\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        },
+        {
+          "x": 616, "y": 210, "z": 5, "width": 630, "height": 260,
+          "config": "{\"name\":\"table_sf_config\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"sf_dashboard_config\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"dashboard_name\"},\"Name\":\"sf_dashboard_config.dashboard_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"widget_title\"},\"Name\":\"sf_dashboard_config.widget_title\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"visualization_type\"},\"Name\":\"sf_dashboard_config.visualization_type\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"cbm_table_name\"},\"Name\":\"sf_dashboard_config.cbm_table_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"is_active\"},\"Name\":\"sf_dashboard_config.is_active\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1,2,3,4]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":50}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"sf_dashboard_config.dashboard_name\"},{\"queryRef\":\"sf_dashboard_config.widget_title\"},{\"queryRef\":\"sf_dashboard_config.visualization_type\"},{\"queryRef\":\"sf_dashboard_config.cbm_table_name\"},{\"queryRef\":\"sf_dashboard_config.is_active\"}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Salesforce Dashboard Configuration\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        },
+        {
+          "x": 16, "y": 490, "z": 6, "width": 1230, "height": 210,
+          "config": "{\"name\":\"table_field_mapping\"}",
+          "filters": "[]",
+          "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"sf_field_mapping\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"sf_object_name\"},\"Name\":\"sf_field_mapping.sf_object_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"sf_field_name\"},\"Name\":\"sf_field_mapping.sf_field_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"sf_field_label\"},\"Name\":\"sf_field_mapping.sf_field_label\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"cbm_table_name\"},\"Name\":\"sf_field_mapping.cbm_table_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"cbm_field_name\"},\"Name\":\"sf_field_mapping.cbm_field_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"transformation_rule\"},\"Name\":\"sf_field_mapping.transformation_rule\"}]},\"Binding\":{\"Primary\":{\"Groupings\":[{\"Projections\":[0,1,2,3,4,5]}]},\"DataReduction\":{\"Primary\":{\"Top\":{\"Count\":100}}},\"Version\":1}}}]}",
+          "dataTransforms": "{}",
+          "visual": "{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"sf_field_mapping.sf_object_name\"},{\"queryRef\":\"sf_field_mapping.sf_field_name\"},{\"queryRef\":\"sf_field_mapping.sf_field_label\"},{\"queryRef\":\"sf_field_mapping.cbm_table_name\"},{\"queryRef\":\"sf_field_mapping.cbm_field_name\"},{\"queryRef\":\"sf_field_mapping.transformation_rule\"}]},\"objects\":{\"title\":{\"show\":true,\"text\":\"Salesforce → CBM Field Mapping\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"12pt\"}}}"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.47\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU08\",\"version\":\"5.47.0\",\"type\":2}},\"activeSectionIndex\":0}"
+}

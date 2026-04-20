@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Power BI local cache
+*.pbix.lock
+.pbix.cache/
+
+# Secrets / local overrides
+.env
+local.settings.json
+secrets.json
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/settings.json
+*.swp

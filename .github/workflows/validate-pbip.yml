@@ -1,0 +1,67 @@
+name: Validate Power BI Project
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [dev]
+
+jobs:
+  validate:
+    name: Validate .pbip Structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          echo "Validating .pbip project structure..."
+          required_files=(
+            "ConformaNet.pbip"
+            "ConformaNet.Dataset/definition.pbidataset"
+            "ConformaNet.Dataset/model.bim"
+            "ConformaNet.Dataset/.platform"
+            "ConformaNet.Report/definition.pbir"
+            "ConformaNet.Report/report.json"
+            "ConformaNet.Report/.platform"
+          )
+          for f in "${required_files[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING: $f"
+              exit 1
+            else
+              echo "OK: $f"
+            fi
+          done
+
+      - name: Validate JSON files
+        run: |
+          echo "Validating JSON syntax..."
+          find . -name "*.json" -not -path "./.git/*" | while read f; do
+            python3 -m json.tool "$f" > /dev/null && echo "OK: $f" || { echo "INVALID JSON: $f"; exit 1; }
+          done
+          find . -name "*.bim" -not -path "./.git/*" | while read f; do
+            python3 -m json.tool "$f" > /dev/null && echo "OK: $f" || { echo "INVALID JSON: $f"; exit 1; }
+          done
+
+      - name: Check for placeholder workspace IDs
+        run: |
+          echo "Checking for un-replaced placeholder values..."
+          if grep -r "YOUR_WORKSPACE_ID\|YOUR_LAKEHOUSE_ID" --include="*.bim" --include="*.json" .; then
+            echo "WARNING: Placeholder values found. Replace before deploying to Fabric."
+          fi
+
+      - name: Validate model.bim tables
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          with open("ConformaNet.Dataset/model.bim") as f:
+              model = json.load(f)
+          tables = [t["name"] for t in model["model"]["tables"]]
+          required = ["sf_dashboard_config", "sf_field_mapping", "cbm_transactions", "DateTable"]
+          missing = [t for t in required if t not in tables]
+          if missing:
+              print(f"MISSING TABLES: {missing}")
+              sys.exit(1)
+          print(f"Tables validated: {tables}")
+          EOF
